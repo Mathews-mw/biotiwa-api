@@ -22,35 +22,45 @@ import { acceptConsentTermsController } from '../controllers/users/accept-consen
 import { setAddressAsDefaultController } from '../controllers/users/set-address-as-default-controller';
 import { createCustomerProfileController } from '../controllers/users/create-customer-profile-controller';
 import { updateCustomerProfileController } from '../controllers/users/update-customer-profile-controller';
+import { verifyUserPermissions } from '../middlewares/permission-middleware';
 
 export async function usersRoutes(app: FastifyInstance) {
 	app.withTypeProvider<ZodTypeProvider>().post('/register', { schema: createUserSchema }, createUserController);
 	app
 		.withTypeProvider<ZodTypeProvider>()
-		.post('/address', { preHandler: [authMiddleware], schema: createAddressSchema }, createAddressController);
+		.post('/profile', { schema: createCustomerProfileSchema }, createCustomerProfileController);
 	app
 		.withTypeProvider<ZodTypeProvider>()
-		.post('/profile', { schema: createCustomerProfileSchema }, createCustomerProfileController);
+		.post(
+			'/address',
+			{ preHandler: [authMiddleware, verifyUserPermissions('Address', 'create')], schema: createAddressSchema },
+			createAddressController
+		);
 	app
 		.withTypeProvider<ZodTypeProvider>()
 		.post('/consent-terms/accept', { schema: acceptConsentTermsSchema }, acceptConsentTermsController);
 
 	app
 		.withTypeProvider<ZodTypeProvider>()
-		.put('/address/:addressId', { preHandler: [authMiddleware], schema: updateAddressSchema }, updateAddressController);
-	app
-		.withTypeProvider<ZodTypeProvider>()
 		.put(
-			'/profile/:profileId',
-			{ preHandler: [authMiddleware], schema: updateCustomerProfileSchema },
-			updateCustomerProfileController
+			'/address/:addressId',
+			{ preHandler: [authMiddleware, verifyUserPermissions('Address', 'update')], schema: updateAddressSchema },
+			updateAddressController
 		);
+	app.withTypeProvider<ZodTypeProvider>().put(
+		'/profile/:profileId',
+		{
+			preHandler: [authMiddleware, verifyUserPermissions('CustomerProfile', 'update')],
+			schema: updateCustomerProfileSchema,
+		},
+		updateCustomerProfileController
+	);
 
 	app
 		.withTypeProvider<ZodTypeProvider>()
 		.patch(
 			'/address/:addressId/default',
-			{ preHandler: [authMiddleware], schema: setAddressAsDefaultSchema },
+			{ preHandler: [authMiddleware, verifyUserPermissions('Address', 'update')], schema: setAddressAsDefaultSchema },
 			setAddressAsDefaultController
 		);
 
@@ -58,14 +68,22 @@ export async function usersRoutes(app: FastifyInstance) {
 		.withTypeProvider<ZodTypeProvider>()
 		.delete(
 			'/address/:addressId',
-			{ preHandler: [authMiddleware], schema: deleteAddressSchema },
+			{ preHandler: [authMiddleware, verifyUserPermissions('Address', 'delete')], schema: deleteAddressSchema },
 			deleteAddressController
 		);
 
 	app
 		.withTypeProvider<ZodTypeProvider>()
-		.get('/me', { preHandler: [authMiddleware], schema: getUserProfileSchema }, getCurrentUserController);
+		.get(
+			'/me',
+			{ preHandler: [authMiddleware, verifyUserPermissions('User', 'read')], schema: getUserProfileSchema },
+			getCurrentUserController
+		);
 	app
 		.withTypeProvider<ZodTypeProvider>()
-		.get('/address', { preHandler: [authMiddleware], schema: getUserAddressesSchema }, getUserAddressesController);
+		.get(
+			'/address',
+			{ preHandler: [authMiddleware, verifyUserPermissions('Address', 'read')], schema: getUserAddressesSchema },
+			getUserAddressesController
+		);
 }

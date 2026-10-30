@@ -30,6 +30,7 @@ export const DEPENDENCY_IDENTIFIERS = {
 	AFFILIATE_COMMISSION_REPOSITORY: Symbol('AffiliateCommissionRepository'),
 	AFFILIATE_DASHBOARD_REPOSITORY: Symbol('AffiliateDashboardRepository'),
 	AFFILIATE_SALES_REPOSITORY: Symbol('AffiliateSalesRepository'),
+	ADMIN_AFFILIATE_QUERY_REPOSITORY: Symbol('AdminAffiliateQueryRepository'),
 
 	// Providers
 	IDENTITY_PROVIDER: Symbol('IdentityProvider'),
@@ -61,6 +62,7 @@ export const DEPENDENCY_IDENTIFIERS = {
 	ORDER_AUTHORIZATION_REPOSITORY: Symbol('ORDER_AUTHORIZATION_REPOSITORY'),
 	CART_AUTHORIZATION_REPOSITORY: Symbol('CartAuthorizationRepository'),
 	ADDRESS_AUTHORIZATION_REPOSITORY: Symbol('AddressAuthorizationRepository'),
+	AFFILIATE_AUTHORIZATION_REPOSITORY: Symbol('AffiliateAuthorizationRepository'),
 } as const;
 
 export type DependencyIdentifiers = (typeof DEPENDENCY_IDENTIFIERS)[keyof typeof DEPENDENCY_IDENTIFIERS];

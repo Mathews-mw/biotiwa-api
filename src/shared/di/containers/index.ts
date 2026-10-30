@@ -62,6 +62,9 @@ import { PrismaCartAuthorizationRepository } from '@/infra/database/repositories
 import { CartOwnershipPolicy } from '@/domains/main/application/authorization/policies/cart-ownership-policy';
 import { PrismaAddressAuthorizationRepository } from '@/infra/database/repositories/authorization/prisma-address-authorization-repository';
 import { AddressOwnershipPolicy } from '@/domains/main/application/authorization/policies/address-ownership-policy';
+import { PrismaAdminAffiliateQueryRepository } from '@/infra/database/repositories/admin/prisma-admin-affiliate-query-repository';
+import { PrismaAffiliateAuthorizationRepository } from '@/infra/database/repositories/authorization/prisma-affiliate-authorization-repository';
+import { AffiliateOwnershipPolicy } from '@/domains/main/application/authorization/policies/affiliate-ownership-policy';
 
 type Constructor<T> = new (...args: any[]) => T;
 
@@ -103,6 +106,7 @@ registerSingleton(
 	DEPENDENCY_IDENTIFIERS.AFFILIATE_PROGRAM_SETTINGS_REPOSITORY,
 	PrismaAffiliateProgramSettingsRepository
 );
+registerSingleton(DEPENDENCY_IDENTIFIERS.ADMIN_AFFILIATE_QUERY_REPOSITORY, PrismaAdminAffiliateQueryRepository);
 
 // Providers
 registerSingleton(DEPENDENCY_IDENTIFIERS.IDENTITY_PROVIDER, BetterAuthIdentityProvider);
@@ -145,9 +149,11 @@ registerSingleton(DEPENDENCY_IDENTIFIERS.AUTHORIZATION_SERVICE, AuthorizationSer
 registerSingleton(DEPENDENCY_IDENTIFIERS.CART_AUTHORIZATION_REPOSITORY, PrismaCartAuthorizationRepository);
 registerSingleton(DEPENDENCY_IDENTIFIERS.ORDER_AUTHORIZATION_REPOSITORY, PrismaOrderAuthorizationRepository);
 registerSingleton(DEPENDENCY_IDENTIFIERS.ADDRESS_AUTHORIZATION_REPOSITORY, PrismaAddressAuthorizationRepository);
+registerSingleton(DEPENDENCY_IDENTIFIERS.AFFILIATE_AUTHORIZATION_REPOSITORY, PrismaAffiliateAuthorizationRepository);
 
 // Policies (Inject All) Aqui que entra a ideia de plugins: Todos as policies vão ser marcadas com o token de AUTHORIZATION_POLICY
 registerSingleton(DEPENDENCY_IDENTIFIERS.AUTHORIZATION_POLICY, UserSelfAccessPolicy);
 registerSingleton(DEPENDENCY_IDENTIFIERS.AUTHORIZATION_POLICY, CartOwnershipPolicy);
 registerSingleton(DEPENDENCY_IDENTIFIERS.AUTHORIZATION_POLICY, OrderOwnershipPolicy);
 registerSingleton(DEPENDENCY_IDENTIFIERS.AUTHORIZATION_POLICY, AddressOwnershipPolicy);
+registerSingleton(DEPENDENCY_IDENTIFIERS.AUTHORIZATION_POLICY, AffiliateOwnershipPolicy);

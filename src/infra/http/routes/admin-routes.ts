@@ -3,6 +3,8 @@ import { ZodTypeProvider } from 'fastify-type-provider-zod';
 
 import { authMiddleware } from '../middlewares/auth-middleware';
 import { verifyUserPermissions } from '../middlewares/permission-middleware';
+import { listAdminAffiliatesResponseSchema } from '../schemas/admin/list-admin-affiliates-schema';
+import { listAdminAffiliatesController } from '../controllers/admin/list-admin-affiliates-controller';
 import { approvalAffiliateRegistrationSchema } from '../schemas/affiliates/approval-affiliate-registration-schema';
 import { approvalAffiliateRegistrationController } from '../controllers/affiliates/approval-affiliate-registration-controller';
 import { releaseEligibleAffiliateCommissionsSchema } from '../schemas/affiliates/release-eligible-affiliate-commissions-schema';
@@ -12,7 +14,7 @@ export async function adminRoutes(app: FastifyInstance) {
 	app.withTypeProvider<ZodTypeProvider>().patch(
 		'/affiliates/:affiliateId/approval',
 		{
-			preHandler: [authMiddleware, verifyUserPermissions('Affiliate', 'update')],
+			preHandler: [authMiddleware, verifyUserPermissions('Affiliate', 'approval')],
 			schema: approvalAffiliateRegistrationSchema,
 		},
 		approvalAffiliateRegistrationController
@@ -25,5 +27,14 @@ export async function adminRoutes(app: FastifyInstance) {
 			schema: releaseEligibleAffiliateCommissionsSchema,
 		},
 		releaseEligibleAffiliateCommissionsController
+	);
+
+	app.withTypeProvider<ZodTypeProvider>().get(
+		'/affiliates',
+		{
+			preHandler: [authMiddleware, verifyUserPermissions('Affiliate', 'read')],
+			schema: listAdminAffiliatesResponseSchema,
+		},
+		listAdminAffiliatesController
 	);
 }

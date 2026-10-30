@@ -36,13 +36,13 @@ export class GetOrderDetailsUseCase {
 	) {}
 
 	async execute({ actor, orderId }: IRequest): Promise<Response> {
-		await this.authorizationService.authorize({ user: actor, entity: 'Order', action: 'read', resourceId: orderId });
-
 		const order = await this.orderRepository.findById(orderId);
 
 		if (!order) {
 			return failure(new ResourceNotFoundError('Order not found', 'ORDER_NOT_FOUND'));
 		}
+
+		await this.authorizationService.authorize({ user: actor, entity: 'Order', action: 'read', resourceId: orderId });
 
 		const payment = await this.paymentRepository.findByOrderId(orderId);
 
