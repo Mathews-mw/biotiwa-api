@@ -3,7 +3,7 @@ import { z } from 'zod';
 
 export const orderShippingAddressSchema = z.object({
 	id: z.string(),
-	order_d: z.string(),
+	order_id: z.string(),
 	zip_code: z.string(),
 	street: z.string(),
 	number: z.string().nullable().optional(),

@@ -5,7 +5,7 @@ export class OrderShippingAddressPresenter {
 	static toHTTP(data: OrderShippingAddress): IOrderShippingAddressResponseSchema {
 		return {
 			id: data.id.toString(),
-			order_d: data.orderId.toString(),
+			order_id: data.orderId.toString(),
 			zip_code: data.zipCode,
 			street: data.street,
 			number: data.number ?? null,

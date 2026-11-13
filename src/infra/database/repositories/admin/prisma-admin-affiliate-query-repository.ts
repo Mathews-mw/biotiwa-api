@@ -8,12 +8,21 @@ import type {
 import { prisma } from '../../prisma';
 
 export class PrismaAdminAffiliateQueryRepository implements IAdminAffiliateQueryRepository {
-	async list({ page, perPage, status }: IListAdminAffiliatesInput): Promise<IListAdminAffiliatesOutput> {
+	async list({ page, perPage, search, status, type }: IListAdminAffiliatesInput): Promise<IListAdminAffiliatesOutput> {
 		const query: Prisma.AffiliateFindManyArgs = {
 			where: {
 				...(status && {
 					status,
 				}),
+				...(type && {
+					type,
+				}),
+				user: {
+					name: {
+						contains: search,
+						mode: 'insensitive',
+					},
+				},
 			},
 		};
 

@@ -2,10 +2,10 @@ import { inject, injectable } from 'tsyringe';
 
 import type { ICurrencyCode } from '@/core/types/currency-code';
 import type { AffiliateCommission } from '@/domains/main/models/entities/affiliate-commission';
-import type { IAffiliateCommissionRepository } from '../repositories/affiliate-commission-repository';
 
 import { success, type Outcome } from '@/core/outcome';
 import { DEPENDENCY_IDENTIFIERS } from '@/shared/di/containers/dependency-identifiers';
+import type { IAffiliateCommissionRepository } from '../../affiliates/repositories/affiliate-commission-repository';
 
 interface IReleasedCommission {
 	id: string;

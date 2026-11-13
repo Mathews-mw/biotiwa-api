@@ -1,8 +1,8 @@
 import { inject, injectable } from 'tsyringe';
 
 import type { IUserAuth } from '@/core/auth/models/user-auth-model';
-import type { IAffiliateRepository } from '../repositories/affiliate-repository';
 import type { AuthorizationService } from '../../../authorization/authorization-service';
+import type { IAffiliateRepository } from '../../affiliates/repositories/affiliate-repository';
 
 import { failure, Outcome, success } from '@/core/outcome';
 import { BadRequestError } from '@/core/errors/bad-request-errors';

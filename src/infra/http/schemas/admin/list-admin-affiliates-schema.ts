@@ -6,7 +6,9 @@ import { paginationQuerySchema, paginationResponseSchema } from '../pagination-s
 import { affiliateStatusSchema, affiliateTypeSchema } from '@/domains/main/models/entities/affiliate';
 
 const querySchema = paginationQuerySchema.extend({
+	search: z.string().optional(),
 	status: z.optional(affiliateStatusSchema),
+	type: z.optional(affiliateTypeSchema),
 });
 
 const responseSchema = z.object({

@@ -1,7 +1,7 @@
 import { inject, injectable } from 'tsyringe';
 
 import type { IUserAuth } from '@/core/auth/models/user-auth-model';
-import type { IAffiliateStatus } from '@/domains/main/models/entities/affiliate';
+import type { IAffiliateStatus, IAffiliateType } from '@/domains/main/models/entities/affiliate';
 import type { IPaginationParams, IPaginationResponse } from '@/core/interfaces/paginating-interfaces';
 import type {
 	IAdminAffiliateListItem,
@@ -14,7 +14,9 @@ import { AuthorizationService } from '@/domains/main/application/authorization/a
 
 interface IRequest extends IPaginationParams {
 	actor: IUserAuth;
+	search?: string;
 	status?: IAffiliateStatus;
+	type?: IAffiliateType;
 }
 
 type Response = Outcome<never, { pagination: IPaginationResponse; affiliates: IAdminAffiliateListItem[] }>;
@@ -28,17 +30,19 @@ export class ListAdminAffiliatesUseCase {
 		private readonly adminAffiliateQueryRepository: IAdminAffiliateQueryRepository
 	) {}
 
-	async execute({ actor, page, perPage, status }: IRequest): Promise<Response> {
+	async execute({ actor, page, perPage, search, status, type }: IRequest): Promise<Response> {
 		await this.authorizationService.authorize({
 			user: actor,
 			entity: 'Affiliate',
-			action: 'read',
+			action: 'readAll',
 		});
 
 		const result = await this.adminAffiliateQueryRepository.list({
-			status,
 			page,
 			perPage,
+			search,
+			status,
+			type,
 		});
 
 		return success({ pagination: result.pagination, affiliates: result.items });

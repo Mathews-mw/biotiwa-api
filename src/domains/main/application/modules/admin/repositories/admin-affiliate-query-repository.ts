@@ -13,7 +13,9 @@ export interface IAdminAffiliateListItem {
 }
 
 export interface IListAdminAffiliatesInput extends IPaginationParams {
+	search?: string;
 	status?: IAffiliateStatus;
+	type?: IAffiliateType;
 }
 
 export interface IListAdminAffiliatesOutput {

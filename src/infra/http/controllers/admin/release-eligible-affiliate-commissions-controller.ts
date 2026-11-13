@@ -2,7 +2,7 @@ import { container } from 'tsyringe';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
 import { getAuthenticatedSession } from '../../helpers/get-authenticated-session';
-import { ReleaseEligibleAffiliateCommissionsUseCase } from '@/domains/main/application/modules/affiliates/use-cases/release-eligible-affiliate-commissions-use-case';
+import { ReleaseEligibleAffiliateCommissionsUseCase } from '@/domains/main/application/modules/admin/use-cases/release-eligible-affiliate-commissions-use-case';
 
 export async function releaseEligibleAffiliateCommissionsController(request: FastifyRequest, reply: FastifyReply) {
 	getAuthenticatedSession(request);

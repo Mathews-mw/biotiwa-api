@@ -65,6 +65,8 @@ import { AddressOwnershipPolicy } from '@/domains/main/application/authorization
 import { PrismaAdminAffiliateQueryRepository } from '@/infra/database/repositories/admin/prisma-admin-affiliate-query-repository';
 import { PrismaAffiliateAuthorizationRepository } from '@/infra/database/repositories/authorization/prisma-affiliate-authorization-repository';
 import { AffiliateOwnershipPolicy } from '@/domains/main/application/authorization/policies/affiliate-ownership-policy';
+import { PrismaAdminAffiliateCommissionQueryRepository } from '@/infra/database/repositories/admin/prisma-admin-affiliate-commission-query-repository';
+import { PrismaAdminOrderQueryRepository } from '@/infra/database/repositories/admin/prisma-admin-order-query-repository';
 
 type Constructor<T> = new (...args: any[]) => T;
 
@@ -107,6 +109,10 @@ registerSingleton(
 	PrismaAffiliateProgramSettingsRepository
 );
 registerSingleton(DEPENDENCY_IDENTIFIERS.ADMIN_AFFILIATE_QUERY_REPOSITORY, PrismaAdminAffiliateQueryRepository);
+registerSingleton(
+	DEPENDENCY_IDENTIFIERS.ADMIN_AFFILIATE_COMMISSION_QUERY_REPOSITORY,
+	PrismaAdminAffiliateCommissionQueryRepository
+);
 
 // Providers
 registerSingleton(DEPENDENCY_IDENTIFIERS.IDENTITY_PROVIDER, BetterAuthIdentityProvider);
@@ -143,6 +149,7 @@ registerSingleton(
 	DEPENDENCY_IDENTIFIERS.CANCEL_AFFILIATE_COMMISSION_BY_ORDER_USE_CASE,
 	CancelAffiliateCommissionByOrderUseCase
 );
+registerSingleton(DEPENDENCY_IDENTIFIERS.ADMIN_ORDER_QUERY_REPOSITORY, PrismaAdminOrderQueryRepository);
 
 // Policies
 registerSingleton(DEPENDENCY_IDENTIFIERS.AUTHORIZATION_SERVICE, AuthorizationService);

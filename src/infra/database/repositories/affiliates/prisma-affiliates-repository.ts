@@ -8,6 +8,7 @@ import { prisma } from '../../prisma';
 import { Prisma } from '@/generated/prisma/client';
 import { Affiliate } from '@/domains/main/models/entities/affiliate';
 import { AffiliateMapper } from '../../mappers/affiliates/affiliate-mapper';
+import { AffiliateDetails } from '@/domains/main/models/value-objects/affiliate-details';
 import { AffiliateDetailsMapper } from '../../mappers/affiliates/affiliate-details-mapper';
 
 export class PrismaAffiliateRepository implements IAffiliateRepository {
@@ -89,7 +90,7 @@ export class PrismaAffiliateRepository implements IAffiliateRepository {
 	async findById(id: string): Promise<Affiliate | null> {
 		const affiliate = await prisma.affiliate.findUnique({
 			where: {
-				id: id.toString(),
+				id,
 			},
 		});
 
@@ -103,7 +104,7 @@ export class PrismaAffiliateRepository implements IAffiliateRepository {
 	async findByUserId(userId: string): Promise<Affiliate | null> {
 		const affiliate = await prisma.affiliate.findUnique({
 			where: {
-				userId: userId.toString(),
+				userId,
 			},
 		});
 
@@ -112,5 +113,25 @@ export class PrismaAffiliateRepository implements IAffiliateRepository {
 		}
 
 		return AffiliateMapper.toDomain(affiliate);
+	}
+
+	async getAffiliateDetails(affiliateId: string): Promise<AffiliateDetails | null> {
+		const affiliate = await prisma.affiliate.findUnique({
+			where: {
+				id: affiliateId,
+			},
+			include: {
+				user: true,
+			},
+		});
+
+		if (!affiliate) {
+			return null;
+		}
+
+		return AffiliateDetailsMapper.toDomain({
+			affiliate,
+			user: affiliate.user,
+		});
 	}
 }

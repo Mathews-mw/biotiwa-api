@@ -14,7 +14,7 @@ import { ListAdminAffiliatesUseCase } from '@/domains/main/application/modules/a
 export async function listAdminAffiliatesController(request: FastifyRequest, reply: FastifyReply) {
 	const session = getAuthenticatedSession(request);
 
-	const { page, per_page, status } = request.query as IListAdminAffiliatesQuery;
+	const { page, per_page, search, status, type } = request.query as IListAdminAffiliatesQuery;
 
 	const actor = userAuthSchema.parse({
 		id: session.userId,
@@ -27,7 +27,9 @@ export async function listAdminAffiliatesController(request: FastifyRequest, rep
 		actor,
 		page,
 		perPage: per_page,
+		search,
 		status,
+		type,
 	});
 
 	if (result.isFalse()) {

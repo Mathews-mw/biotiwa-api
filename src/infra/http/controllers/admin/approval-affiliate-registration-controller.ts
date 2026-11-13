@@ -4,11 +4,11 @@ import { FastifyReply, FastifyRequest } from 'fastify';
 import type {
 	IApprovalAffiliateRegistrationParams,
 	IApprovalAffiliateRegistrationRequest,
-} from '../../schemas/affiliates/approval-affiliate-registration-schema';
+} from '../../schemas/admin/approval-affiliate-registration-schema';
 
 import { userAuthSchema } from '@/core/auth/models/user-auth-model';
 import { getAuthenticatedSession } from '../../helpers/get-authenticated-session';
-import { ApprovalAffiliateRegistrationUseCase } from '@/domains/main/application/modules/affiliates/use-cases/approval-affiliate-registration-use-case';
+import { ApprovalAffiliateRegistrationUseCase } from '@/domains/main/application/modules/admin/use-cases/approval-affiliate-registration-use-case';
 
 export async function approvalAffiliateRegistrationController(request: FastifyRequest, reply: FastifyReply) {
 	const session = getAuthenticatedSession(request);

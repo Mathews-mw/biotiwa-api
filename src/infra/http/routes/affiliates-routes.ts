@@ -2,12 +2,15 @@ import { FastifyInstance } from 'fastify';
 import { ZodTypeProvider } from 'fastify-type-provider-zod';
 
 import { authMiddleware } from '../middlewares/auth-middleware';
+import { verifyUserPermissions } from '../middlewares/permission-middleware';
 import { registerAffiliateSchema } from '../schemas/affiliates/register-affiliate-schema';
 import { listingAffiliatesResponseSchema } from '../schemas/affiliates/listing-affiliates-schema';
 import { listAffiliateSalesResponseSchema } from '../schemas/affiliates/list-affiliate-sales-schema';
 import { registerAffiliateController } from '../controllers/affiliates/register-affiliate-controller';
 import { listingAffiliatesController } from '../controllers/affiliates/listing-affiliates-controller';
+import { getAffiliateDetailsResponseSchema } from '../schemas/affiliates/get-affiliate-details-schema';
 import { listAffiliateSalesController } from '../controllers/affiliates/list-affiliate-sales-controller';
+import { getAffiliateDetailsController } from '../controllers/affiliates/get-affiliate-details-controller';
 import { getAffiliateDashboardResponseSchema } from '../schemas/affiliates/get-affiliate-dashboard-schema';
 import { getAffiliateDashboardController } from '../controllers/affiliates/get-affiliate-dashboard-controller';
 import { listAffiliatePromotionCodesResponseSchema } from '../schemas/affiliates/list-affiliate-promotion-codes-schema';
@@ -73,4 +76,13 @@ export async function affiliatesRoutes(app: FastifyInstance) {
 			{ preHandler: [authMiddleware], schema: getAffiliatePromotionCodeSettingsResponseSchema },
 			getAffiliatePromotionCodeSettingsController
 		);
+
+	app.withTypeProvider<ZodTypeProvider>().get(
+		'/:affiliateId/details',
+		{
+			preHandler: [authMiddleware, verifyUserPermissions('Affiliate', 'read')],
+			schema: getAffiliateDetailsResponseSchema,
+		},
+		getAffiliateDetailsController
+	);
 }
