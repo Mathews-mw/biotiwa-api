@@ -19,4 +19,5 @@ export abstract class IAffiliateRepository {
 	abstract listing(input: IListingAffiliatesInput): Promise<IListingAffiliateOutput>;
 	abstract findById(id: string): Promise<Affiliate | null>;
 	abstract findByUserId(userId: string): Promise<Affiliate | null>;
+	abstract getAffiliateDetails(affiliateId: string): Promise<AffiliateDetails | null>;
 }

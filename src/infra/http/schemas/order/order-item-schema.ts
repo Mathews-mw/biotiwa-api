@@ -4,8 +4,8 @@ import { orderItemTypeSchema } from '@/domains/main/models/entities/order-item';
 
 export const orderItemSchema = z.object({
 	id: z.string(),
-	order_d: z.string(),
-	product_d: z.string().nullable().optional(),
+	order_id: z.string(),
+	product_id: z.string().nullable().optional(),
 	type: orderItemTypeSchema,
 	name: z.string(),
 	sku: z.string(),

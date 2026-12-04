@@ -1,17 +1,20 @@
 import z from 'zod';
 
+const DEFAULT_PAGE = 1;
+const DEFAULT_PER_PAGE = 10;
+
 export const paginationQuerySchema = z.object({
 	page: z
 		.optional(z.coerce.number().int().nonnegative())
-		.default(1)
+		.default(DEFAULT_PAGE)
 		.describe(
-			"The current page that you want int the request. It's only necessary when the `total_pages` is greater than 1."
+			`The current page that you want in the request. It's only necessary when the \`total_pages\` is greater than ${DEFAULT_PAGE}.`
 		),
 	per_page: z
 		.optional(z.union([z.coerce.number().int().nonnegative(), z.literal('all')]))
-		.default(10)
+		.default(DEFAULT_PER_PAGE)
 		.describe(
-			'The number of records you want returned in the pagination. You can provide the value `all` or any number greater than 1. If you chose the value `all`, it means that all records will be returned.'
+			`The number of records you want returned in the pagination. You can provide the value \`all\` or any number greater than ${DEFAULT_PAGE}. If you chose the value \`all\`, it means that all records will be returned.`
 		),
 });
 

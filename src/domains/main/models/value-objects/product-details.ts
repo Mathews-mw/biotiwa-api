@@ -2,12 +2,12 @@ import type { IProductProps, Product } from '../entities/product';
 
 import { ValueObject } from '@/core/entities/value-object';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
-import { IProductShippingProfileProps } from '../entities/product-shipping-profile';
+import { ProductShippingProfile } from '../entities/product-shipping-profile';
 
 export interface IProductDetailsProps extends IProductProps {
 	product: Product;
 	id: UniqueEntityId;
-	productShippingProfile?: IProductShippingProfileProps | null;
+	productShippingProfile?: ProductShippingProfile | null;
 }
 
 export class ProductDetails extends ValueObject<IProductDetailsProps> {

@@ -30,6 +30,10 @@ export const DEPENDENCY_IDENTIFIERS = {
 	AFFILIATE_COMMISSION_REPOSITORY: Symbol('AffiliateCommissionRepository'),
 	AFFILIATE_DASHBOARD_REPOSITORY: Symbol('AffiliateDashboardRepository'),
 	AFFILIATE_SALES_REPOSITORY: Symbol('AffiliateSalesRepository'),
+	ADMIN_AFFILIATE_QUERY_REPOSITORY: Symbol('AdminAffiliateQueryRepository'),
+	ADMIN_AFFILIATE_COMMISSION_QUERY_REPOSITORY: Symbol('AdminAffiliateCommissionQueryRepository'),
+	ADMIN_ORDER_QUERY_REPOSITORY: Symbol('AdminOrderQueryRepository'),
+	ADMIN_DASHBOARD_QUERY_REPOSITORY: Symbol('AdminDashboardQueryRepository'),
 
 	// Providers
 	IDENTITY_PROVIDER: Symbol('IdentityProvider'),
@@ -54,6 +58,14 @@ export const DEPENDENCY_IDENTIFIERS = {
 	RESOLVE_SHIPPING_RATE_FOR_CHECKOUT_USE_CASE: Symbol.for('ResolveShippingRateForCheckoutUseCase'),
 	CREATE_AFFILIATE_COMMISSION_FOR_ORDER_USE_CASE: Symbol.for('CreateAffiliateCommissionForOrderUseCase'),
 	CANCEL_AFFILIATE_COMMISSION_BY_ORDER_USE_CASE: Symbol.for('CancelAffiliateCommissionByOrderUseCase'),
+
+	// Policies
+	AUTHORIZATION_POLICY: Symbol('AUTHORIZATION_POLICY'),
+	AUTHORIZATION_SERVICE: Symbol('AUTHORIZATION_SERVICE'),
+	ORDER_AUTHORIZATION_REPOSITORY: Symbol('ORDER_AUTHORIZATION_REPOSITORY'),
+	CART_AUTHORIZATION_REPOSITORY: Symbol('CartAuthorizationRepository'),
+	ADDRESS_AUTHORIZATION_REPOSITORY: Symbol('AddressAuthorizationRepository'),
+	AFFILIATE_AUTHORIZATION_REPOSITORY: Symbol('AffiliateAuthorizationRepository'),
 } as const;
 
 export type DependencyIdentifiers = (typeof DEPENDENCY_IDENTIFIERS)[keyof typeof DEPENDENCY_IDENTIFIERS];

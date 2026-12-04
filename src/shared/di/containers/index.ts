@@ -54,6 +54,20 @@ import { CreateAffiliateCommissionForOrderUseCase } from '@/domains/main/applica
 import { CancelAffiliateCommissionByOrderUseCase } from '@/domains/main/application/modules/affiliates/use-cases/cancel-affiliate-commission-by-order-use-case';
 import { PrismaAffiliateDashboardRepository } from '@/infra/database/repositories/affiliates/prisma-affiliate-dashboard-repository';
 import { PrismaAffiliateSalesRepository } from '@/infra/database/repositories/affiliates/prisma-affiliate-sales-repository';
+import { PrismaOrderAuthorizationRepository } from '@/infra/database/repositories/authorization/prisma-order-authorization-repository';
+import { UserSelfAccessPolicy } from '@/domains/main/application/authorization/policies/user-self-access.policy';
+import { AuthorizationService } from '@/domains/main/application/authorization/authorization-service';
+import { OrderOwnershipPolicy } from '@/domains/main/application/authorization/policies/order-ownership-policy';
+import { PrismaCartAuthorizationRepository } from '@/infra/database/repositories/authorization/prisma-cart-authorization-repository';
+import { CartOwnershipPolicy } from '@/domains/main/application/authorization/policies/cart-ownership-policy';
+import { PrismaAddressAuthorizationRepository } from '@/infra/database/repositories/authorization/prisma-address-authorization-repository';
+import { AddressOwnershipPolicy } from '@/domains/main/application/authorization/policies/address-ownership-policy';
+import { PrismaAdminAffiliateQueryRepository } from '@/infra/database/repositories/admin/prisma-admin-affiliate-query-repository';
+import { PrismaAffiliateAuthorizationRepository } from '@/infra/database/repositories/authorization/prisma-affiliate-authorization-repository';
+import { AffiliateOwnershipPolicy } from '@/domains/main/application/authorization/policies/affiliate-ownership-policy';
+import { PrismaAdminAffiliateCommissionQueryRepository } from '@/infra/database/repositories/admin/prisma-admin-affiliate-commission-query-repository';
+import { PrismaAdminOrderQueryRepository } from '@/infra/database/repositories/admin/prisma-admin-order-query-repository';
+import { PrismaAdminDashboardQueryRepository } from '@/infra/database/repositories/admin/prisma-admin-dashboard-query-repository';
 
 type Constructor<T> = new (...args: any[]) => T;
 
@@ -95,6 +109,12 @@ registerSingleton(
 	DEPENDENCY_IDENTIFIERS.AFFILIATE_PROGRAM_SETTINGS_REPOSITORY,
 	PrismaAffiliateProgramSettingsRepository
 );
+registerSingleton(DEPENDENCY_IDENTIFIERS.ADMIN_AFFILIATE_QUERY_REPOSITORY, PrismaAdminAffiliateQueryRepository);
+registerSingleton(
+	DEPENDENCY_IDENTIFIERS.ADMIN_AFFILIATE_COMMISSION_QUERY_REPOSITORY,
+	PrismaAdminAffiliateCommissionQueryRepository
+);
+registerSingleton(DEPENDENCY_IDENTIFIERS.ADMIN_DASHBOARD_QUERY_REPOSITORY, PrismaAdminDashboardQueryRepository);
 
 // Providers
 registerSingleton(DEPENDENCY_IDENTIFIERS.IDENTITY_PROVIDER, BetterAuthIdentityProvider);
@@ -131,3 +151,18 @@ registerSingleton(
 	DEPENDENCY_IDENTIFIERS.CANCEL_AFFILIATE_COMMISSION_BY_ORDER_USE_CASE,
 	CancelAffiliateCommissionByOrderUseCase
 );
+registerSingleton(DEPENDENCY_IDENTIFIERS.ADMIN_ORDER_QUERY_REPOSITORY, PrismaAdminOrderQueryRepository);
+
+// Policies
+registerSingleton(DEPENDENCY_IDENTIFIERS.AUTHORIZATION_SERVICE, AuthorizationService);
+registerSingleton(DEPENDENCY_IDENTIFIERS.CART_AUTHORIZATION_REPOSITORY, PrismaCartAuthorizationRepository);
+registerSingleton(DEPENDENCY_IDENTIFIERS.ORDER_AUTHORIZATION_REPOSITORY, PrismaOrderAuthorizationRepository);
+registerSingleton(DEPENDENCY_IDENTIFIERS.ADDRESS_AUTHORIZATION_REPOSITORY, PrismaAddressAuthorizationRepository);
+registerSingleton(DEPENDENCY_IDENTIFIERS.AFFILIATE_AUTHORIZATION_REPOSITORY, PrismaAffiliateAuthorizationRepository);
+
+// Policies (Inject All) Aqui que entra a ideia de plugins: Todos as policies vão ser marcadas com o token de AUTHORIZATION_POLICY
+registerSingleton(DEPENDENCY_IDENTIFIERS.AUTHORIZATION_POLICY, UserSelfAccessPolicy);
+registerSingleton(DEPENDENCY_IDENTIFIERS.AUTHORIZATION_POLICY, CartOwnershipPolicy);
+registerSingleton(DEPENDENCY_IDENTIFIERS.AUTHORIZATION_POLICY, OrderOwnershipPolicy);
+registerSingleton(DEPENDENCY_IDENTIFIERS.AUTHORIZATION_POLICY, AddressOwnershipPolicy);
+registerSingleton(DEPENDENCY_IDENTIFIERS.AUTHORIZATION_POLICY, AffiliateOwnershipPolicy);

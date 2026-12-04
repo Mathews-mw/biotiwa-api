@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const orderCustomerSchema = z.object({
 	id: z.string(),
-	order_d: z.string(),
+	order_id: z.string(),
 	name: z.string(),
 	email: z.string(),
 	phone: z.string().nullable().optional(),

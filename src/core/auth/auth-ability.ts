@@ -1,33 +1,192 @@
 import z from 'zod';
 
-import { IRole } from './roles';
-import { IUserAuth } from './models/user-auth-model';
+import type { IRole } from './roles';
+import type { IUserAuth } from './models/user-auth-model';
 
-export const entities = z.enum(['User', 'Account']);
+export const entities = z.enum([
+	'Account',
+	'Address',
+	'Affiliate',
+	'AffiliateCommission',
+	'AffiliateProgramSettings',
+	'AffiliatePromotionCode',
+	'BlingConnection',
+	'BlingOrderSync',
+	'Cart',
+	'CartItem',
+	'ConsentTerm',
+	'CustomerProfile',
+	'Market',
+	'MelhorEnvioConnection',
+	'MelhorEnvioOAuthState',
+	'Offer',
+	'OfferItem',
+	'Order',
+	'OrderBump',
+	'OrderCustomer',
+	'OrderItem',
+	'OrderPromotion',
+	'OrderShippingAddress',
+	'OrderShippingRate',
+	'Payment',
+	'Product',
+	'ProductShippingProfile',
+	'PromotionCode',
+	'PromotionRedemption',
+	'Session',
+	'ShippingQuote',
+	'ShippingQuoteRate',
+	'StripeWebhookEvent',
+	'User',
+	'UserConsent',
+	'Verification',
+]);
+
 export type Entities = z.infer<typeof entities>;
 
-export const actions = z.enum(['create', 'read', 'update', 'delete']);
+export const actions = z.enum([
+	'all',
+	'create',
+	'read',
+	'readAll',
+	'update',
+	'delete',
+	'approval',
+	'review',
+	'suspend',
+	'refund',
+	'release',
+]);
 
 export type Actions = z.infer<typeof actions>;
 
-export type PermissionsMap = Record<IRole, Record<Entities, Actions[]>>;
+export type PermissionsMap = Record<IRole, Record<Entities, readonly Actions[]>>;
 
-export const rolePermissions: PermissionsMap = {
+export const rolePermissions = {
 	ADMIN: {
-		User: ['create', 'read', 'update', 'delete'],
-		Account: ['create', 'read', 'update', 'delete'],
+		Account: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		Address: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		Affiliate: ['create', 'read', 'readAll', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		AffiliateCommission: [
+			'create',
+			'read',
+			'readAll',
+			'update',
+			'delete',
+			'approval',
+			'review',
+			'suspend',
+			'refund',
+			'release',
+		],
+		AffiliateProgramSettings: [
+			'create',
+			'read',
+			'update',
+			'delete',
+			'approval',
+			'review',
+			'suspend',
+			'refund',
+			'release',
+		],
+		AffiliatePromotionCode: [
+			'create',
+			'read',
+			'readAll',
+			'update',
+			'delete',
+			'approval',
+			'review',
+			'suspend',
+			'refund',
+			'release',
+		],
+		BlingConnection: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		BlingOrderSync: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		Cart: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		CartItem: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		ConsentTerm: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		CustomerProfile: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		Market: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		MelhorEnvioConnection: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		MelhorEnvioOAuthState: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		Offer: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		OfferItem: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		Order: ['create', 'read', 'readAll', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		OrderBump: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		OrderCustomer: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		OrderItem: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		OrderPromotion: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		OrderShippingAddress: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		OrderShippingRate: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		Payment: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		Product: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		ProductShippingProfile: [
+			'create',
+			'read',
+			'update',
+			'delete',
+			'approval',
+			'review',
+			'suspend',
+			'refund',
+			'release',
+		],
+		PromotionCode: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		PromotionRedemption: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		Session: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		ShippingQuote: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		ShippingQuoteRate: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		StripeWebhookEvent: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		User: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		UserConsent: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
+		Verification: ['create', 'read', 'update', 'delete', 'approval', 'review', 'suspend', 'refund', 'release'],
 	},
-
 	CUSTOMER: {
-		User: ['read', 'update'],
 		Account: ['read'],
+		Address: ['create', 'read', 'update', 'delete'],
+		Affiliate: ['create', 'update', 'read'],
+		AffiliateCommission: ['read'],
+		AffiliateProgramSettings: ['read'],
+		AffiliatePromotionCode: ['create', 'read'],
+		BlingConnection: [],
+		BlingOrderSync: [],
+		Cart: ['create', 'read', 'update'],
+		CartItem: ['create', 'read', 'update', 'delete'],
+		ConsentTerm: ['create', 'read', 'update'],
+		CustomerProfile: ['read'],
+		Market: ['read'],
+		MelhorEnvioConnection: [],
+		MelhorEnvioOAuthState: [],
+		Offer: ['read'],
+		OfferItem: ['read'],
+		Order: ['read'],
+		OrderBump: ['read'],
+		OrderCustomer: ['read'],
+		OrderItem: ['read'],
+		OrderPromotion: ['read'],
+		OrderShippingAddress: ['read'],
+		OrderShippingRate: ['read'],
+		Payment: ['read'],
+		Product: ['read'],
+		ProductShippingProfile: ['read'],
+		PromotionCode: ['read'],
+		PromotionRedemption: [],
+		Session: ['read', 'update'],
+		ShippingQuote: ['read'],
+		ShippingQuoteRate: ['read'],
+		StripeWebhookEvent: [],
+		User: ['read', 'update'],
+		UserConsent: ['read', 'update'],
+		Verification: [],
 	},
-};
+} as const satisfies PermissionsMap;
 
 export class AuthAbility {
 	static canPerformAction(user: IUserAuth, action: Actions, entity: Entities): boolean {
 		const permissions = rolePermissions[user.role] || {};
 		const allowedActions = permissions[entity] || [];
-		return allowedActions.includes(action);
+		return (allowedActions as readonly Actions[]).includes(action);
 	}
 }
