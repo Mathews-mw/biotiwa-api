@@ -33,6 +33,7 @@ export const DEPENDENCY_IDENTIFIERS = {
 	ADMIN_AFFILIATE_QUERY_REPOSITORY: Symbol('AdminAffiliateQueryRepository'),
 	ADMIN_AFFILIATE_COMMISSION_QUERY_REPOSITORY: Symbol('AdminAffiliateCommissionQueryRepository'),
 	ADMIN_ORDER_QUERY_REPOSITORY: Symbol('AdminOrderQueryRepository'),
+	ADMIN_DASHBOARD_QUERY_REPOSITORY: Symbol('AdminDashboardQueryRepository'),
 
 	// Providers
 	IDENTITY_PROVIDER: Symbol('IdentityProvider'),

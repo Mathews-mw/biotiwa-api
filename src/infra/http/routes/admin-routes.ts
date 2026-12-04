@@ -4,7 +4,9 @@ import { ZodTypeProvider } from 'fastify-type-provider-zod';
 import { authMiddleware } from '../middlewares/auth-middleware';
 import { verifyUserPermissions } from '../middlewares/permission-middleware';
 import { listAdminOrdersResponseSchema } from '../schemas/admin/list-admin-orders-schema';
+import { getAdminDashboardResponseSchema } from '../schemas/admin/get-admin-dashboard-schema';
 import { listAdminOrdersController } from '../controllers/admin/list-admin-orders-controller';
+import { getAdminDashboardController } from '../controllers/admin/get-admin-dashboard-controller';
 import { listAdminAffiliatesResponseSchema } from '../schemas/admin/list-admin-affiliates-schema';
 import { listAdminAffiliatesController } from '../controllers/admin/list-admin-affiliates-controller';
 import { getAdminAffiliateDetailsResponseSchema } from '../schemas/admin/get-admin-affiliate-details-schema';
@@ -33,6 +35,15 @@ export async function adminRoutes(app: FastifyInstance) {
 			schema: releaseEligibleAffiliateCommissionsSchema,
 		},
 		releaseEligibleAffiliateCommissionsController
+	);
+
+	app.withTypeProvider<ZodTypeProvider>().get(
+		'/dashboard',
+		{
+			preHandler: [authMiddleware, verifyUserPermissions('Order', 'readAll')],
+			schema: getAdminDashboardResponseSchema,
+		},
+		getAdminDashboardController
 	);
 
 	app.withTypeProvider<ZodTypeProvider>().get(

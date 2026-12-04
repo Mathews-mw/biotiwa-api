@@ -67,6 +67,7 @@ import { PrismaAffiliateAuthorizationRepository } from '@/infra/database/reposit
 import { AffiliateOwnershipPolicy } from '@/domains/main/application/authorization/policies/affiliate-ownership-policy';
 import { PrismaAdminAffiliateCommissionQueryRepository } from '@/infra/database/repositories/admin/prisma-admin-affiliate-commission-query-repository';
 import { PrismaAdminOrderQueryRepository } from '@/infra/database/repositories/admin/prisma-admin-order-query-repository';
+import { PrismaAdminDashboardQueryRepository } from '@/infra/database/repositories/admin/prisma-admin-dashboard-query-repository';
 
 type Constructor<T> = new (...args: any[]) => T;
 
@@ -113,6 +114,7 @@ registerSingleton(
 	DEPENDENCY_IDENTIFIERS.ADMIN_AFFILIATE_COMMISSION_QUERY_REPOSITORY,
 	PrismaAdminAffiliateCommissionQueryRepository
 );
+registerSingleton(DEPENDENCY_IDENTIFIERS.ADMIN_DASHBOARD_QUERY_REPOSITORY, PrismaAdminDashboardQueryRepository);
 
 // Providers
 registerSingleton(DEPENDENCY_IDENTIFIERS.IDENTITY_PROVIDER, BetterAuthIdentityProvider);
